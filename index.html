@@ -3,136 +3,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>내가 좋아하는 것들</title>
-<meta name="description" content="좋아하는 음식 텐동, 치킨, 초밥과 아이돌 프로미스나인을 소개합니다.">
+<title>최애만 모았음</title>
+<meta name="description" content="텐동, 치킨, 초밥 그리고 프로미스나인. 내 최애만 모은 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gothic+A1:wght@500;700;800&display=swap">
 <style>
   :root {
-    --paper: #fffdf8;
-    --ink: #22302b;
-    --soft: #5b6963;
-    --line: #dcdfd6;
-    --green: #1f5b48;
-    --tendon: #f3c667;
-    --chicken: #e98d5b;
-    --sushi: #f2a39a;
-    --idol: #dcebf5;
-    --idol-line: #b3cddd;
+    --pink: #ff9ccf;
+    --blue: #2438f5;
+    --butter: #fff3b0;
+    --white: #ffffff;
+    --ink: #14164a;
+    --tendon: #ffc93c;
+    --chicken: #ff7a4d;
+    --sushi: #ff8fa8;
+    --sky: #a9dcff;
+    --mint: #a8f0cf;
+    --lilac: #d3bfff;
+    --display: "Bagel Fat One", "Malgun Gothic", sans-serif;
+    --body: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   }
   * { box-sizing: border-box; margin: 0; }
   body {
-    background: var(--paper);
+    background: var(--butter);
     color: var(--ink);
-    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    line-height: 1.7;
+    font: 500 1.05rem/1.65 var(--body);
     word-break: keep-all;
+    overflow-x: hidden;
   }
-  .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
-  header { background: var(--green); color: #fffdf8; padding: 72px 0 64px; }
-  h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.2; letter-spacing: -0.03em; }
-  header p { margin-top: 16px; font-size: 1.1rem; max-width: 34em; }
-  section { padding: 64px 0; }
-  h2 { font-size: 1.9rem; letter-spacing: -0.02em; margin-bottom: 28px; }
-  .food {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 32px;
-    align-items: center;
-    padding: 28px 0;
-    border-top: 1px solid var(--line);
-  }
-  .plate {
+  button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  h1, h2, .name { font-family: var(--display); font-weight: 400; }
+
+  /* 첫 화면: 스티커 글씨 */
+  header {
+    position: relative;
+    min-height: min(640px, 88vh);
     display: grid;
     place-items: center;
-    height: 170px;
-    border-radius: 16px;
-    font-size: 5rem;
+    overflow: hidden;
+    background: var(--pink);
+    text-align: center;
   }
-  .tendon .plate { background: var(--tendon); }
-  .chicken .plate { background: var(--chicken); }
-  .sushi .plate { background: var(--sushi); }
-  h3 { font-size: 1.5rem; }
-  .food p { max-width: 38em; margin-top: 6px; }
-  .food .tip { color: var(--soft); }
-  #idol { background: var(--idol); }
-  #idol h2 { margin-bottom: 12px; }
-  #idol h3 { margin-top: 36px; }
-  .intro { max-width: 40em; }
-  .members { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 36px; margin-top: 8px; font-size: 1.5rem; font-weight: 700; }
-  dl { margin-top: 12px; }
-  dl div { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--idol-line); }
-  dt { font-weight: 700; }
-  dd { margin: 0; }
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--soft); }
-  @media (max-width: 620px) {
-    header { padding: 48px 0 44px; }
-    section { padding: 44px 0; }
-    .food { grid-template-columns: 1fr; gap: 16px; }
-    .plate { height: 140px; }
-    .members { font-size: 1.25rem; gap: 2px 24px; }
-    dl div { grid-template-columns: 1fr; gap: 0; }
+  h1 {
+    font-size: clamp(5rem, 19vw, 13.5rem);
+    line-height: .95;
+    color: var(--blue);
+    -webkit-text-stroke: .16em var(--white);
+    paint-order: stroke fill;
+    filter: drop-shadow(0 8px 0 rgba(20, 22, 74, .2));
+    transform: rotate(-4deg);
+  }
+  h1 span { display: block; }
+  h1 span + span { transform: translateX(.25em); }
+  .hint { margin-top: 36px; font-weight: 800; }
+  .sticker {
+    position: absolute;
+    z-index: 2;
+    font-size: clamp(3.4rem, 9vw, 6.8rem);
+    line-height: 1;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    rotate: var(--r);
+    filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 5px 5px rgba(20, 22, 74, .25));
+  }
+  .sticker:active { cursor: grabbing; scale: 1.12; }
+
+  section { padding: 88px 0; }
+  h2 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.1; }
+  .sub { margin-top: 10px; font-weight: 700; }
+
+  /* 음식 포카 */
+  .foods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 48px; }
+  .poca { display: block; width: 100%; aspect-ratio: 55 / 80; perspective: 1100px; rotate: var(--r); transition: rotate .25s; }
+  .poca:hover { rotate: 0deg; }
+  .inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, 1.4, .5, 1); }
+  .poca[aria-pressed="true"] .inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 24px;
+    border: 10px solid var(--white);
+    border-radius: 26px;
+    background: var(--c);
+    box-shadow: 0 14px 26px rgba(20, 22, 74, .18);
+    backface-visibility: hidden;
+    overflow: hidden;
+  }
+  .front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.75) 44%, rgba(169,220,255,.6) 50%, rgba(211,191,255,.6) 56%, transparent 68%);
+    background-size: 260% 100%;
+    background-position: 110% 0;
+    transition: background-position .8s;
+  }
+  .poca:hover .front::after { background-position: -40% 0; }
+  .emoji { font-size: clamp(6rem, 13vw, 9.5rem); line-height: 1; margin: auto; }
+  .name { font-size: clamp(2.6rem, 5vw, 3.8rem); line-height: 1; }
+  .back { transform: rotateY(180deg); background: var(--white); border-color: var(--c); justify-content: center; gap: 20px; }
+  .back .name { font-size: 2.2rem; }
+  .back b { display: block; font-weight: 800; }
+
+  /* 프로미스나인 */
+  #idol { background: var(--blue); color: var(--white); }
+  #idol :focus-visible { outline-color: var(--white); }
+  .intro { margin-top: 18px; max-width: 36em; }
+  .members { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 44px; }
+  .member {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 55 / 80;
+    border: 8px solid var(--c);
+    border-radius: 20px;
+    background: var(--c);
+    color: var(--ink);
+    rotate: var(--r);
+    transition: transform .2s;
+  }
+  .member:hover { transform: translateY(-10px); }
+  .member:active { transform: scale(.95); }
+  .member img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+  .member .name {
+    position: absolute;
+    inset: auto 0 -10px;
+    font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+    -webkit-text-stroke: .2em var(--c);
+    paint-order: stroke fill;
+  }
+  .count { position: absolute; top: -18px; right: -12px; padding: 2px 10px; border-radius: 99px; background: var(--c); font-weight: 800; font-size: .95rem; }
+  .count:empty { display: none; }
+  .heart { position: fixed; z-index: 9; pointer-events: none; font-size: 1.8rem; animation: fly .9s ease-out forwards; }
+  @keyframes fly { to { transform: translate(var(--x), -150px) rotate(var(--t)); opacity: 0; } }
+
+  h3 { margin-top: 72px; font: 400 2.2rem/1.2 var(--display); }
+  .albums { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 26px; }
+  .cd {
+    width: min(210px, 70%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--blue) 0 11%, rgba(255,255,255,.85) 11.5% 18%, transparent 18.5%),
+      conic-gradient(from 20deg, #f4f6ff, #a9dcff, #d3bfff, #ff9ccf, #fff3b0, #a8f0cf, #f4f6ff, #d3bfff, #a9dcff, #f4f6ff);
+    transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+  }
+  .albums li:hover .cd { transform: rotate(360deg); }
+  .albums strong { display: block; margin-top: 16px; font-size: 1.25rem; font-weight: 800; }
+
+  footer { padding: 44px 0; background: var(--pink); text-align: center; }
+  .bye { font: 400 1.5rem/1.3 var(--display); }
+  .credit { max-width: 46em; margin: 18px auto 0; font-size: .9rem; }
+  .credit a { color: inherit; font-weight: 700; }
+
+  @media (max-width: 720px) {
+    header { min-height: 540px; }
+    section { padding: 64px 0; }
+    .foods { display: flex; gap: 18px; margin: 20px -20px 0; padding: 24px 28px; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .poca { flex: 0 0 74%; scroll-snap-align: center; }
+    .face { padding: 18px 16px; }
+    .back { gap: 14px; font-size: 1rem; line-height: 1.55; }
+    .back .name { font-size: 1.9rem; }
+    .members { grid-template-columns: repeat(6, 1fr); gap: 38px 14px; }
+    .members li { grid-column: span 2; }
+    .members li:nth-child(4) { grid-column: 2 / span 2; }
+    .member { border-width: 5px; border-radius: 16px; }
+    .member img { border-radius: 10px; }
+    .member .name { font-size: 1.65rem; }
+    .count { font-size: .85rem; }
+    .albums { grid-template-columns: 1fr; gap: 22px; }
+    .albums li { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; }
+    .cd { width: 96px; }
+    .albums strong { margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::after { transition: none !important; }
+    .heart { display: none; }
   }
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <h1>내가 좋아하는 것들</h1>
-    <p>맛있는 음식 세 가지와 좋아하는 아이돌 프로미스나인을 소개합니다.</p>
+  <div>
+    <h1><span>최애만</span><span>모았음</span></h1>
+    <p class="hint">스티커는 끌어서 마음대로 붙이기</p>
   </div>
+  <span class="sticker" aria-hidden="true" style="left:7%;top:12%;--r:-14deg">🍤</span>
+  <span class="sticker" aria-hidden="true" style="right:8%;top:9%;--r:12deg">🍗</span>
+  <span class="sticker" aria-hidden="true" style="left:10%;bottom:9%;--r:10deg">🍣</span>
+  <span class="sticker" aria-hidden="true" style="right:9%;bottom:11%;--r:-10deg">💿</span>
 </header>
 <main>
   <section id="food">
     <div class="wrap">
-      <h2>음식 소개</h2>
-      <article class="food tendon">
-        <div class="plate" aria-hidden="true">🍤</div>
-        <div>
-          <h3>텐동</h3>
-          <p>갓 튀긴 새우와 채소 튀김을 밥 위에 올리고 달콤짭짤한 간장 소스를 뿌린 일본식 튀김 덮밥입니다.</p>
-          <p class="tip">맛있게 먹는 법: 튀김이 눅눅해지기 전에 먼저 한 입, 그다음 소스가 밴 밥과 함께.</p>
-        </div>
-      </article>
-      <article class="food chicken">
-        <div class="plate" aria-hidden="true">🍗</div>
-        <div>
-          <h3>치킨</h3>
-          <p>바삭한 튀김옷 속에 촉촉한 살코기. 담백한 후라이드도, 매콤달콤한 양념도 좋습니다.</p>
-          <p class="tip">맛있게 먹는 법: 고민될 땐 반반으로 시키고 치킨무를 곁들이기.</p>
-        </div>
-      </article>
-      <article class="food sushi">
-        <div class="plate" aria-hidden="true">🍣</div>
-        <div>
-          <h3>초밥</h3>
-          <p>새콤하게 간을 한 밥 위에 신선한 재료를 올린 한 입 요리입니다. 재료마다 맛과 식감이 다릅니다.</p>
-          <p class="tip">맛있게 먹는 법: 담백한 흰살생선부터 시작해 기름진 생선으로 넘어가기.</p>
-        </div>
-      </article>
+      <h2>먹는 최애</h2>
+      <p class="sub">카드를 누르면 뒤집혀요</p>
+      <div class="foods">
+        <button class="poca" type="button" aria-pressed="false" style="--c:var(--tendon);--r:-3deg">
+          <span class="inner">
+            <span class="face front"><span class="emoji" aria-hidden="true">🍤</span><span class="name">텐동</span></span>
+            <span class="face back"><span class="name">바삭함이 생명</span><span>갓 튀긴 새우랑 채소 튀김에 달콤짭짤한 간장 소스.</span><span><b>먹는 법</b>눅눅해지기 전에 튀김부터 한 입. 소스 밴 밥은 그다음.</span></span>
+          </span>
+        </button>
+        <button class="poca" type="button" aria-pressed="false" style="--c:var(--chicken);--r:2deg">
+          <span class="inner">
+            <span class="face front"><span class="emoji" aria-hidden="true">🍗</span><span class="name">치킨</span></span>
+            <span class="face back"><span class="name">반반이 국룰</span><span>겉은 바삭, 속은 촉촉. 후라이드도 양념도 포기 못 함.</span><span><b>먹는 법</b>고민될 땐 그냥 반반. 치킨무는 필수.</span></span>
+          </span>
+        </button>
+        <button class="poca" type="button" aria-pressed="false" style="--c:var(--sushi);--r:-2deg">
+          <span class="inner">
+            <span class="face front"><span class="emoji" aria-hidden="true">🍣</span><span class="name">초밥</span></span>
+            <span class="face back"><span class="name">한 입에 순삭</span><span>새콤한 밥 위에 신선한 재료 하나. 접시가 계속 쌓임.</span><span><b>먹는 법</b>담백한 흰살생선부터 시작해서 기름진 쪽으로.</span></span>
+          </span>
+        </button>
+      </div>
     </div>
   </section>
   <section id="idol">
     <div class="wrap">
-      <h2>아이돌 소개: 프로미스나인</h2>
-      <p class="intro">Mnet 서바이벌 〈아이돌학교〉를 통해 결성되어 2018년 1월 24일에 데뷔한 걸그룹입니다. 지금은 다섯 멤버가 함께 활동하고 있습니다. 팬덤 이름은 플로버(flover)입니다.</p>
-      <h3>멤버</h3>
+      <h2>듣는 최애, 프로미스나인</h2>
+      <p class="intro">〈아이돌학교〉에서 결성돼 2018년 1월 24일에 데뷔한 걸그룹. 지금은 다섯 명이 함께 활동 중이고, 팬덤 이름은 플로버(flover)예요.</p>
+      <p class="sub">멤버 카드를 누르면 하트가 날아가요</p>
       <ul class="members">
-        <li>송하영</li>
-        <li>박지원</li>
-        <li>이채영</li>
-        <li>이나경</li>
-        <li>백지헌</li>
+        <li><button class="member" type="button" aria-label="송하영에게 하트 보내기" style="--c:var(--pink);--r:-3deg"><img src="images/hayoung.jpg" alt="" width="528" height="768" loading="lazy"><span class="name">송하영</span><span class="count"></span></button></li>
+        <li><button class="member" type="button" aria-label="박지원에게 하트 보내기" style="--c:var(--butter);--r:2deg"><img src="images/jiwon.jpg" alt="" width="528" height="768" loading="lazy"><span class="name">박지원</span><span class="count"></span></button></li>
+        <li><button class="member" type="button" aria-label="이채영에게 하트 보내기" style="--c:var(--mint);--r:-1deg"><img src="images/chaeyoung.jpg" alt="" width="528" height="768" loading="lazy"><span class="name">이채영</span><span class="count"></span></button></li>
+        <li><button class="member" type="button" aria-label="이나경에게 하트 보내기" style="--c:var(--sky);--r:3deg"><img src="images/nagyung.jpg" alt="" width="528" height="768" loading="lazy"><span class="name">이나경</span><span class="count"></span></button></li>
+        <li><button class="member" type="button" aria-label="백지헌에게 하트 보내기" style="--c:var(--lilac);--r:-2deg"><img src="images/jiheon.jpg" alt="" width="528" height="768" loading="lazy"><span class="name">백지헌</span><span class="count"></span></button></li>
       </ul>
-      <h3>앨범</h3>
-      <dl>
-        <div><dt>Unlock My World</dt><dd>2023년에 나온 첫 번째 정규 앨범</dd></div>
-        <div><dt>From Our 20’s</dt><dd>2025년에 나온 미니 6집</dd></div>
-        <div><dt>Glow ME</dt><dd>2026년 7월에 나온 두 번째 정규 앨범. 타이틀곡은 ‘Vitamin ME’</dd></div>
-      </dl>
+      <h3>정주행할 앨범</h3>
+      <ul class="albums">
+        <li><div class="cd" aria-hidden="true"></div><div><strong>Glow ME</strong>2026년 7월, 정규 2집. 타이틀곡은 ‘Vitamin ME’</div></li>
+        <li><div class="cd" aria-hidden="true"></div><div><strong>From Our 20’s</strong>2025년, 미니 6집</div></li>
+        <li><div class="cd" aria-hidden="true"></div><div><strong>Unlock My World</strong>2023년, 정규 1집</div></li>
+      </ul>
     </div>
   </section>
 </main>
 <footer>
-  <div class="wrap">좋아하는 것을 모아 둔 페이지</div>
+  <div class="wrap">
+    <p class="bye">최애는 많을수록 좋다</p>
+    <p class="credit">멤버 사진: Nagism, Wikimedia Commons.
+      <a href="https://commons.wikimedia.org/wiki/File:Song_Ha-Young_at_fromis_9_Tokyo_concert_2026-11-15.jpg">송하영</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Park_Ji-Won_at_fromis_9_Tokyo_concert_2026-11-15.jpg">박지원</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Lee_Chae-young_of_fromis_9_at_Tokyo_concert.jpg">이채영</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Lee_Na-gyung_at_fromis_9_Tokyo_concert_2026-11-15.jpg">이나경</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Baek_Ji-heon_at_fromis_9_Tokyo_concert_2026-11-14.jpg">백지헌</a>.
+      원본을 카드 크기에 맞게 잘랐으며, 자른 사진도 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>으로 배포합니다.</p>
+  </div>
 </footer>
+<script>
+  document.querySelectorAll('.poca').forEach(function (card) {
+    card.addEventListener('click', function () {
+      card.setAttribute('aria-pressed', card.getAttribute('aria-pressed') !== 'true');
+    });
+  });
+
+  document.querySelectorAll('.sticker').forEach(function (s) {
+    var dx = 0, dy = 0, sx, sy;
+    s.addEventListener('pointerdown', function (e) {
+      s.setPointerCapture(e.pointerId);
+      sx = e.clientX - dx; sy = e.clientY - dy;
+      e.preventDefault();
+    });
+    s.addEventListener('pointermove', function (e) {
+      if (!s.hasPointerCapture(e.pointerId)) return;
+      dx = e.clientX - sx; dy = e.clientY - sy;
+      s.style.translate = dx + 'px ' + dy + 'px';
+    });
+  });
+
+  document.querySelectorAll('.member').forEach(function (m) {
+    var label = m.querySelector('.count'), n = 0;
+    m.addEventListener('click', function () {
+      label.textContent = '♥ ' + (++n);
+      var box = m.getBoundingClientRect();
+      for (var i = 0; i < 6; i++) {
+        var h = document.createElement('span');
+        h.className = 'heart';
+        h.setAttribute('aria-hidden', 'true');
+        h.textContent = ['💗', '💙', '💛'][i % 3];
+        h.style.left = box.left + box.width / 2 - 14 + 'px';
+        h.style.top = box.top + box.height / 3 + 'px';
+        h.style.setProperty('--x', (i - 2.5) * 34 + 'px');
+        h.style.setProperty('--t', (i - 2.5) * 16 + 'deg');
+        document.body.appendChild(h);
+        setTimeout(function (el) { el.remove(); }, 1000, h);
+      }
+    });
+  });
+</script>
 </body>
 </html>
