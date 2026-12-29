@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내가 좋아하는 것들</title>
-<meta name="description" content="텐동, 치킨, 초밥. 내가 좋아하는 음식을 소개합니다.">
+<meta name="description" content="좋아하는 음식 텐동, 치킨, 초밥과 아이돌 프로미스나인을 소개합니다.">
 <style>
   :root {
     --paper: #fffdf8;
@@ -15,6 +15,8 @@
     --tendon: #f3c667;
     --chicken: #e98d5b;
     --sushi: #f2a39a;
+    --idol: #dcebf5;
+    --idol-line: #b3cddd;
   }
   * { box-sizing: border-box; margin: 0; }
   body {
@@ -51,20 +53,31 @@
   h3 { font-size: 1.5rem; }
   .food p { max-width: 38em; margin-top: 6px; }
   .food .tip { color: var(--soft); }
+  #idol { background: var(--idol); }
+  #idol h2 { margin-bottom: 12px; }
+  #idol h3 { margin-top: 36px; }
+  .intro { max-width: 40em; }
+  .members { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 36px; margin-top: 8px; font-size: 1.5rem; font-weight: 700; }
+  dl { margin-top: 12px; }
+  dl div { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--idol-line); }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--soft); }
   @media (max-width: 620px) {
     header { padding: 48px 0 44px; }
     section { padding: 44px 0; }
     .food { grid-template-columns: 1fr; gap: 16px; }
     .plate { height: 140px; }
+    .members { font-size: 1.25rem; gap: 2px 24px; }
+    dl div { grid-template-columns: 1fr; gap: 0; }
   }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1>내가 좋아하는 음식</h1>
-    <p>텐동, 치킨, 초밥. 언제 먹어도 기분 좋아지는 세 가지를 소개합니다.</p>
+    <h1>내가 좋아하는 것들</h1>
+    <p>맛있는 음식 세 가지와 좋아하는 아이돌 프로미스나인을 소개합니다.</p>
   </div>
 </header>
 <main>
@@ -95,6 +108,26 @@
           <p class="tip">맛있게 먹는 법: 담백한 흰살생선부터 시작해 기름진 생선으로 넘어가기.</p>
         </div>
       </article>
+    </div>
+  </section>
+  <section id="idol">
+    <div class="wrap">
+      <h2>아이돌 소개: 프로미스나인</h2>
+      <p class="intro">Mnet 서바이벌 〈아이돌학교〉를 통해 결성되어 2018년 1월 24일에 데뷔한 걸그룹입니다. 지금은 다섯 멤버가 함께 활동하고 있습니다. 팬덤 이름은 플로버(flover)입니다.</p>
+      <h3>멤버</h3>
+      <ul class="members">
+        <li>송하영</li>
+        <li>박지원</li>
+        <li>이채영</li>
+        <li>이나경</li>
+        <li>백지헌</li>
+      </ul>
+      <h3>앨범</h3>
+      <dl>
+        <div><dt>Unlock My World</dt><dd>2023년에 나온 첫 번째 정규 앨범</dd></div>
+        <div><dt>From Our 20’s</dt><dd>2025년에 나온 미니 6집</dd></div>
+        <div><dt>Glow ME</dt><dd>2026년 7월에 나온 두 번째 정규 앨범. 타이틀곡은 ‘Vitamin ME’</dd></div>
+      </dl>
     </div>
   </section>
 </main>
