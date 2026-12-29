@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내가 좋아하는 것들</title>
+<meta name="description" content="텐동, 치킨, 초밥. 내가 좋아하는 음식을 소개합니다.">
+<style>
+  :root {
+    --paper: #fffdf8;
+    --ink: #22302b;
+    --soft: #5b6963;
+    --line: #dcdfd6;
+    --green: #1f5b48;
+    --tendon: #f3c667;
+    --chicken: #e98d5b;
+    --sushi: #f2a39a;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+  header { background: var(--green); color: #fffdf8; padding: 72px 0 64px; }
+  h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.2; letter-spacing: -0.03em; }
+  header p { margin-top: 16px; font-size: 1.1rem; max-width: 34em; }
+  section { padding: 64px 0; }
+  h2 { font-size: 1.9rem; letter-spacing: -0.02em; margin-bottom: 28px; }
+  .food {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+  .plate {
+    display: grid;
+    place-items: center;
+    height: 170px;
+    border-radius: 16px;
+    font-size: 5rem;
+  }
+  .tendon .plate { background: var(--tendon); }
+  .chicken .plate { background: var(--chicken); }
+  .sushi .plate { background: var(--sushi); }
+  h3 { font-size: 1.5rem; }
+  .food p { max-width: 38em; margin-top: 6px; }
+  .food .tip { color: var(--soft); }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--soft); }
+  @media (max-width: 620px) {
+    header { padding: 48px 0 44px; }
+    section { padding: 44px 0; }
+    .food { grid-template-columns: 1fr; gap: 16px; }
+    .plate { height: 140px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>내가 좋아하는 음식</h1>
+    <p>텐동, 치킨, 초밥. 언제 먹어도 기분 좋아지는 세 가지를 소개합니다.</p>
+  </div>
+</header>
+<main>
+  <section id="food">
+    <div class="wrap">
+      <h2>음식 소개</h2>
+      <article class="food tendon">
+        <div class="plate" aria-hidden="true">🍤</div>
+        <div>
+          <h3>텐동</h3>
+          <p>갓 튀긴 새우와 채소 튀김을 밥 위에 올리고 달콤짭짤한 간장 소스를 뿌린 일본식 튀김 덮밥입니다.</p>
+          <p class="tip">맛있게 먹는 법: 튀김이 눅눅해지기 전에 먼저 한 입, 그다음 소스가 밴 밥과 함께.</p>
+        </div>
+      </article>
+      <article class="food chicken">
+        <div class="plate" aria-hidden="true">🍗</div>
+        <div>
+          <h3>치킨</h3>
+          <p>바삭한 튀김옷 속에 촉촉한 살코기. 담백한 후라이드도, 매콤달콤한 양념도 좋습니다.</p>
+          <p class="tip">맛있게 먹는 법: 고민될 땐 반반으로 시키고 치킨무를 곁들이기.</p>
+        </div>
+      </article>
+      <article class="food sushi">
+        <div class="plate" aria-hidden="true">🍣</div>
+        <div>
+          <h3>초밥</h3>
+          <p>새콤하게 간을 한 밥 위에 신선한 재료를 올린 한 입 요리입니다. 재료마다 맛과 식감이 다릅니다.</p>
+          <p class="tip">맛있게 먹는 법: 담백한 흰살생선부터 시작해 기름진 생선으로 넘어가기.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">좋아하는 것을 모아 둔 페이지</div>
+</footer>
+</body>
+</html>
